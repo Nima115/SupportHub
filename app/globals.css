@@ -242,6 +242,148 @@ select {
   color: var(--green);
 }
 
+.padded {
+  padding: 18px 18px 0;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: #b9c5b7;
+  background: #eef4ed;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 840px;
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  padding: 0 18px 10px;
+}
+
+td {
+  border-top: 1px solid var(--line);
+  padding: 14px 18px;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+td strong,
+td span,
+td small {
+  display: block;
+}
+
+td small {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.incident-list,
+.stack,
+.timeline {
+  display: grid;
+  gap: 12px;
+}
+
+.incident-row {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 126px;
+  gap: 12px;
+  background: var(--panel-soft);
+}
+
+.incident-row h3 {
+  margin: 5px 0 7px;
+  font-size: 15px;
+}
+
+.incident-row p,
+.timeline p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.incident-meta {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+  align-content: start;
+}
+
+.incident-meta small,
+.compact-row small,
+.timeline small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lower-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.compact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--panel-soft);
+}
+
+.compact-row div {
+  display: grid;
+  gap: 4px;
+}
+
+.compact-row span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.timeline article {
+  border-left: 3px solid #cbd6c9;
+  padding: 0 0 2px 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.timeline article:first-child {
+  border-left-color: var(--green);
+}
+
+.timeline span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 @media (max-width: 960px) {
   .app-shell {
     grid-template-columns: 1fr;
@@ -252,7 +394,8 @@ select {
   }
 
   .metrics,
-  .work-grid {
+  .work-grid,
+  .lower-grid {
     grid-template-columns: 1fr;
   }
 
