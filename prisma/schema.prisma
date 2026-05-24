@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  OPERATIONS_MANAGER
+  SUPPORT_LEAD
+  AGENT
+  VIEWER
+}
+
+enum TicketStatus {
+  NEW
+  TRIAGED
+  IN_PROGRESS
+  WAITING_ON_CUSTOMER
+  WAITING_ON_VENDOR
+  RESOLVED
+  ARCHIVED
+  CANCELLED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum IncidentSeverity {
+  SEV1
+  SEV2
+  SEV3
+  SEV4
+}
+
+enum IncidentStatus {
+  INVESTIGATING
+  MITIGATING
+  MONITORING
+  RESOLVED
+  CANCELLED
+}
+
+enum NotificationStatus {
+  QUEUED
+  SENT
+  FAILED
+  ACKNOWLEDGED
+  ARCHIVED
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  costCenter  String
+  createdAt   DateTime @default(now())
+  users       User[]
+  tickets     Ticket[]
+  incidents   Incident[]
+}
+
+model User {
+  id             String       @id @default(cuid())
+  name           String
+  email          String       @unique
+  passwordHash   String
+  role           Role         @default(AGENT)
+  departmentId   String?
+  active         Boolean      @default(true)
+  lastLoginAt    DateTime?
+  createdAt      DateTime     @default(now())
+  department     Department?  @relation(fields: [departmentId], references: [id])
+  assignedTickets Ticket[]    @relation("AssignedTickets")
+  ticketComments TicketComment[]
+  auditLogs      AuditLog[]
+}
+
+model Ticket {
+  id              String         @id @default(cuid())
+  ticketNumber    String         @unique
+  title           String
+  customer        String
+  category        String
+  priority        TicketPriority @default(MEDIUM)
+  status          TicketStatus   @default(NEW)
+  departmentId    String
+  assigneeId      String?
+  slaDueAt        DateTime
+  firstResponseAt DateTime?
+  resolvedAt      DateTime?
+  archivedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  department      Department     @relation(fields: [departmentId], references: [id])
+  assignee        User?          @relation("AssignedTickets", fields: [assigneeId], references: [id])
+  comments        TicketComment[]
+}
+
+model TicketComment {
+  id        String   @id @default(cuid())
+  ticketId  String
+  authorId  String
+  body      String
+  internal  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  ticket    Ticket   @relation(fields: [ticketId], references: [id])
+  author    User     @relation(fields: [authorId], references: [id])
+}
+
+model Incident {
+  id            String           @id @default(cuid())
+  reference     String           @unique
+  title         String
+  severity      IncidentSeverity
+  status        IncidentStatus
+  departmentId  String
+  commander     String
+  startedAt     DateTime
+  resolvedAt    DateTime?
+  cancelledAt   DateTime?
+  summary       String
+  publicUpdate  String?
+  department    Department       @relation(fields: [departmentId], references: [id])
+}
+
+model Notification {
+  id            String             @id @default(cuid())
+  channel       String
+  recipient     String
+  subject       String
+  status        NotificationStatus @default(QUEUED)
+  retryCount    Int                @default(0)
+  lastError     String?
+  scheduledFor  DateTime
+  sentAt        DateTime?
+  createdAt     DateTime           @default(now())
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorId     String?
+  action      String
+  entityType  String
+  entityId    String
+  ipAddress   String
+  metadata    Json
+  createdAt   DateTime @default(now())
+  actor       User?    @relation(fields: [actorId], references: [id])
+}
+
+model KnowledgeBaseArticle {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  category    String
+  summary     String
+  body        String
+  published   Boolean  @default(false)
+  staleAfter  DateTime?
+  updatedBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

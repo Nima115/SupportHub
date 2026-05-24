@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: supporthub
+      POSTGRES_PASSWORD: supporthub
+      POSTGRES_DB: supporthub
+    ports:
+      - "5432:5432"
+    volumes:
+      - supporthub-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supporthub -d supporthub"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    command: npm run dev:api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://supporthub:supporthub@db:5432/supporthub?schema=public
+      JWT_SECRET: local-docker-secret-change-me
+      PORT: 4000
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  web:
+    build: .
+    command: npm run dev:web -- --hostname 0.0.0.0
+    depends_on:
+      - api
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:4000/api
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  supporthub-db:
