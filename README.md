@@ -4,6 +4,8 @@ SupportHub is an internal operations platform for a company that has outgrown su
 
 The product is intentionally business-oriented rather than a generic CRUD demo. Seed data includes stale tickets, old archived work, a cancelled incident, failed notification retries, inactive users, and practical operations wording.
 
+**Live demo:** https://supporthub-six.vercel.app/
+
 ## Screenshots
 
 ![Operations dashboard](docs/screenshots/dashboard.svg)
@@ -52,6 +54,13 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+Run the basic verification checks:
+
+```bash
+npm run typecheck
+npm run build
+```
 
 For the full local stack:
 
