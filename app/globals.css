@@ -384,6 +384,91 @@ td small {
   font-size: 13px;
 }
 
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(90deg, rgba(23, 32, 26, 0.88), rgba(23, 32, 26, 0.42)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='760' viewBox='0 0 1200 760'%3E%3Crect width='1200' height='760' fill='%23d9e3dc'/%3E%3Cg fill='none' stroke='%2394a89a' stroke-width='2' opacity='.55'%3E%3Cpath d='M70 105h320v150H70zM460 105h290v92H460zM820 105h260v210H820zM110 330h410v225H110zM580 285h180v270H580zM820 382h270v173H820z'/%3E%3Cpath d='M100 140h250M100 178h210M490 138h210M850 145h190M850 185h150M145 380h300M145 430h250M610 330h110M610 374h90M850 426h190M850 468h120'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
+
+.login-panel {
+  width: min(840px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+}
+
+.login-copy {
+  padding: 36px;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+
+.login-copy h1 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.login-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.login-form {
+  background: var(--panel-soft);
+  border-left: 1px solid var(--line);
+  padding: 28px;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+
+.login-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.login-form input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 11px 12px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.login-form button {
+  border: 0;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  padding: 11px 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.login-form span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 @media (max-width: 960px) {
   .app-shell {
     grid-template-columns: 1fr;
@@ -401,5 +486,14 @@ td small {
 
   .topbar {
     flex-direction: column;
+  }
+
+  .login-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .login-form {
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }
