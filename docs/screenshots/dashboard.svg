@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" role="img" aria-label="SupportHub dashboard screenshot">
+  <rect width="1280" height="780" fill="#f5f6f3"/>
+  <rect width="252" height="780" fill="#17201a"/>
+  <text x="28" y="52" fill="#eef4ed" font-family="Arial" font-size="24" font-weight="700">SupportHub</text>
+  <text x="28" y="76" fill="#a7b3a7" font-family="Arial" font-size="14">Northstar Internal Ops</text>
+  <g fill="#263229">
+    <rect x="18" y="116" width="216" height="38" rx="6"/>
+  </g>
+  <g fill="#dce8dc" font-family="Arial" font-size="15">
+    <text x="42" y="141">Dashboard</text>
+    <text x="42" y="190">Tickets</text>
+    <text x="42" y="234">Incidents</text>
+    <text x="42" y="278">Notifications</text>
+    <text x="42" y="322">Audit</text>
+    <text x="42" y="366">Knowledge</text>
+  </g>
+  <text x="292" y="58" fill="#17201a" font-family="Arial" font-size="34" font-weight="700">Operations dashboard</text>
+  <text x="292" y="86" fill="#667265" font-family="Arial" font-size="15">Support tickets, incidents, notifications, and audit activity in one place.</text>
+  <g fill="#ffffff" stroke="#dce2d9">
+    <rect x="292" y="125" width="215" height="112" rx="8"/>
+    <rect x="523" y="125" width="215" height="112" rx="8"/>
+    <rect x="754" y="125" width="215" height="112" rx="8"/>
+    <rect x="985" y="125" width="215" height="112" rx="8"/>
+  </g>
+  <g font-family="Arial">
+    <text x="314" y="158" fill="#667265" font-size="14">Open tickets</text>
+    <text x="314" y="203" fill="#17201a" font-size="38" font-weight="700">42</text>
+    <text x="545" y="158" fill="#667265" font-size="14">Active incidents</text>
+    <text x="545" y="203" fill="#17201a" font-size="38" font-weight="700">3</text>
+    <text x="776" y="158" fill="#667265" font-size="14">Failed notifications</text>
+    <text x="776" y="203" fill="#17201a" font-size="38" font-weight="700">5</text>
+    <text x="1007" y="158" fill="#667265" font-size="14">KB articles stale</text>
+    <text x="1007" y="203" fill="#17201a" font-size="38" font-weight="700">8</text>
+  </g>
+  <rect x="292" y="260" width="610" height="430" rx="8" fill="#ffffff" stroke="#dce2d9"/>
+  <text x="316" y="302" fill="#17201a" font-family="Arial" font-size="21" font-weight="700">Ticket queue</text>
+  <g fill="#f8faf7" stroke="#dce2d9">
+    <rect x="316" y="330" width="562" height="72" rx="6"/>
+    <rect x="316" y="418" width="562" height="72" rx="6"/>
+    <rect x="316" y="506" width="562" height="72" rx="6"/>
+    <rect x="316" y="594" width="562" height="72" rx="6"/>
+  </g>
+  <g font-family="Arial" font-size="14">
+    <text x="334" y="360" fill="#17201a" font-weight="700">SH-01047 Payroll export missing contractors</text>
+    <text x="334" y="382" fill="#667265">Billing Systems - breached yesterday</text>
+    <text x="334" y="448" fill="#17201a" font-weight="700">SH-01049 SSO group sync skipped warehouse users</text>
+    <text x="334" y="470" fill="#667265">Workplace IT - due today 16:10</text>
+    <text x="334" y="536" fill="#17201a" font-weight="700">SH-01051 Manual review queue stuck</text>
+    <text x="334" y="558" fill="#667265">Trust and Safety - breached 4d ago</text>
+    <text x="334" y="624" fill="#17201a" font-weight="700">SH-01048 Slack resolved reminders still posting</text>
+    <text x="334" y="646" fill="#667265">Platform Reliability - waiting on vendor</text>
+  </g>
+  <rect x="926" y="260" width="274" height="430" rx="8" fill="#ffffff" stroke="#dce2d9"/>
+  <text x="950" y="302" fill="#17201a" font-family="Arial" font-size="21" font-weight="700">Incidents</text>
+  <g fill="#f8faf7" stroke="#dce2d9">
+    <rect x="950" y="330" width="226" height="100" rx="6"/>
+    <rect x="950" y="448" width="226" height="100" rx="6"/>
+    <rect x="950" y="566" width="226" height="100" rx="6"/>
+  </g>
+  <g font-family="Arial" font-size="14">
+    <text x="968" y="360" fill="#17201a" font-weight="700">INC-2026-0031</text>
+    <text x="968" y="384" fill="#667265">Billing webhook backlog</text>
+    <text x="968" y="478" fill="#17201a" font-weight="700">INC-2026-0030</text>
+    <text x="968" y="502" fill="#667265">Search indexing lag</text>
+    <text x="968" y="596" fill="#17201a" font-weight="700">INC-2026-0029</text>
+    <text x="968" y="620" fill="#667265">Slack delivery delay</text>
+  </g>
+</svg>

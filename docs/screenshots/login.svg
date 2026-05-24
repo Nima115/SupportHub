@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" role="img" aria-label="SupportHub login screenshot">
+  <rect width="1280" height="780" fill="#d9e3dc"/>
+  <rect width="1280" height="780" fill="#17201a" opacity=".58"/>
+  <g fill="none" stroke="#94a89a" stroke-width="2" opacity=".55">
+    <rect x="96" y="90" width="340" height="160"/>
+    <rect x="492" y="92" width="300" height="96"/>
+    <rect x="860" y="88" width="270" height="220"/>
+    <rect x="140" y="336" width="430" height="230"/>
+    <rect x="636" y="300" width="188" height="278"/>
+    <rect x="872" y="390" width="280" height="176"/>
+  </g>
+  <rect x="220" y="174" width="840" height="432" rx="8" fill="#ffffff" opacity=".96"/>
+  <rect x="700" y="174" width="360" height="432" rx="8" fill="#f8faf7"/>
+  <line x1="700" y1="174" x2="700" y2="606" stroke="#dce2d9"/>
+  <text x="274" y="298" fill="#17201a" font-family="Arial" font-size="38" font-weight="700">SupportHub access</text>
+  <text x="274" y="334" fill="#667265" font-family="Arial" font-size="16">Internal operations login for support and incident teams.</text>
+  <text x="736" y="264" fill="#667265" font-family="Arial" font-size="13">Email</text>
+  <rect x="736" y="278" width="288" height="46" rx="6" fill="#ffffff" stroke="#dce2d9"/>
+  <text x="752" y="307" fill="#17201a" font-family="Arial" font-size="14">maya.lindholm@northstar.example</text>
+  <text x="736" y="358" fill="#667265" font-family="Arial" font-size="13">Password</text>
+  <rect x="736" y="372" width="288" height="46" rx="6" fill="#ffffff" stroke="#dce2d9"/>
+  <text x="752" y="401" fill="#17201a" font-family="Arial" font-size="14">SupportHub!2026</text>
+  <rect x="736" y="446" width="288" height="46" rx="6" fill="#26714f"/>
+  <text x="858" y="475" fill="#ffffff" font-family="Arial" font-size="15" font-weight="700">Sign in</text>
+  <text x="736" y="532" fill="#667265" font-family="Arial" font-size="13">JWT sessions expire after 8 hours.</text>
+</svg>
