@@ -71,9 +71,10 @@ router.patch(
         status: z.enum([IncidentStatus.RESOLVED, IncidentStatus.CANCELLED]),
         publicUpdate: z.string().optional()
       }).parse(req.body);
+      const incidentId = String(req.params.id);
 
       const incident = await prisma.incident.update({
-        where: { id: req.params.id },
+        where: { id: incidentId },
         data: {
           status: payload.status,
           resolvedAt: payload.status === IncidentStatus.RESOLVED ? new Date() : null,

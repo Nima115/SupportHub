@@ -44,8 +44,9 @@ router.post(
 
 router.patch("/:id/retry", requireRole(Role.ADMIN, Role.OPERATIONS_MANAGER), async (req, res, next) => {
   try {
+    const notificationId = String(req.params.id);
     const notification = await prisma.notification.update({
-      where: { id: req.params.id },
+      where: { id: notificationId },
       data: {
         status: NotificationStatus.QUEUED,
         retryCount: { increment: 1 },
