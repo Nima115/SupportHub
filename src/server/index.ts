@@ -2,6 +2,10 @@ import cors from "cors";
 import express from "express";
 import { config } from "./config";
 import authRoutes from "./routes/auth";
+import incidentRoutes from "./routes/incidents";
+import knowledgeRoutes from "./routes/knowledge";
+import notificationRoutes from "./routes/notifications";
+import ticketRoutes from "./routes/tickets";
 import { errorHandler, notFoundHandler } from "./errors";
 
 const app = express();
@@ -18,6 +22,10 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/tickets", ticketRoutes);
+app.use("/api/incidents", incidentRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/knowledge", knowledgeRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
