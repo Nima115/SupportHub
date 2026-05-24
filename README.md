@@ -44,6 +44,17 @@ NEXT_PUBLIC_API_BASE_URL="http://localhost:4000/api"
 
 ## Local Setup
 
+For the frontend-only demo:
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+For the full local stack:
+
 ```bash
 npm install
 npm run prisma:generate
