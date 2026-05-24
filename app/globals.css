@@ -384,6 +384,118 @@ td small {
   font-size: 13px;
 }
 
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-box {
+  min-height: 40px;
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+
+.record-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.wide-records {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.record-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.record-title {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.record-title strong {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.record-title h2 {
+  margin: 4px 0 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.record-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 14px;
+}
+
+.record-card dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.record-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.record-card dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.record-card dd {
+  margin: 0;
+  text-align: right;
+  font-size: 13px;
+}
+
+.quiet-button {
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 9px 11px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.quiet-button:hover {
+  background: #eef4ed;
+}
+
+.full-timeline {
+  max-width: 920px;
+}
+
 .login-page {
   min-height: 100vh;
   display: grid;
@@ -480,7 +592,9 @@ td small {
 
   .metrics,
   .work-grid,
-  .lower-grid {
+  .lower-grid,
+  .record-grid,
+  .wide-records {
     grid-template-columns: 1fr;
   }
 

@@ -2,68 +2,19 @@ import {
   Activity,
   Bell,
   BookOpen,
-  ClipboardList,
-  History,
-  LayoutDashboard,
-  RadioTower,
   ShieldCheck,
   TriangleAlert
 } from "lucide-react";
+import { AppShell, PageHeader } from "@/app/components/app-shell";
 import { auditLog, incidents, knowledge, metrics, notifications, tickets } from "@/lib/operations-data";
-
-const navItems = [
-  { label: "Dashboard", icon: LayoutDashboard, active: true },
-  { label: "Tickets", icon: ClipboardList },
-  { label: "Incidents", icon: RadioTower },
-  { label: "Notifications", icon: Bell },
-  { label: "Audit", icon: History },
-  { label: "Knowledge", icon: BookOpen }
-];
 
 export default function Home() {
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <strong>SupportHub</strong>
-          <span>Northstar Internal Ops</span>
-        </div>
-
-        <nav className="nav" aria-label="Primary">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <a key={item.label} className={item.active ? "active" : ""} href="#">
-                <Icon size={17} />
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        <div className="side-note">
-          <span>Environment</span>
-          <strong>Production EU</strong>
-          <span>Last API sync: 09:12 CEST</span>
-        </div>
-      </aside>
-
-      <main className="main">
-        <section className="topbar">
-          <div>
-            <h1>Operations dashboard</h1>
-            <p>
-              Support tickets, incidents, notifications, and audit activity in one place for the
-              morning operations review.
-            </p>
-          </div>
-
-          <div className="operator">
-            <span>Signed in as</span>
-            <strong>Maya Lindholm</strong>
-            <span>Admin, Platform Reliability</span>
-          </div>
-        </section>
+    <AppShell activePath="/">
+      <PageHeader
+        title="Operations dashboard"
+        description="Support tickets, incidents, notifications, and audit activity in one place for the morning operations review."
+      />
 
         <section className="grid metrics" aria-label="Operational metrics">
           {metrics.map((metric) => (
@@ -85,8 +36,7 @@ export default function Home() {
           <AuditPanel />
           <KnowledgePanel />
         </section>
-      </main>
-    </div>
+    </AppShell>
   );
 }
 
