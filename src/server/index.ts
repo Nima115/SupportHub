@@ -1,7 +1,9 @@
 import cors from "cors";
 import express from "express";
 import { config } from "./config";
+import auditRoutes from "./routes/audit";
 import authRoutes from "./routes/auth";
+import dashboardRoutes from "./routes/dashboard";
 import incidentRoutes from "./routes/incidents";
 import knowledgeRoutes from "./routes/knowledge";
 import notificationRoutes from "./routes/notifications";
@@ -22,6 +24,8 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/audit", auditRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/incidents", incidentRoutes);
 app.use("/api/notifications", notificationRoutes);
